@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""AC 状态清单生成器：把验收标准逐条拆成可机读断言行，写入 docs/checks/ac-states.log。
+"""AC 状态清单生成器：把验收标准逐条拆成可机读断言行，输出到 stdout（由 tools/run_checks.py 落盘为 docs/checks/ac-states.log）。
 
 固定字段：AC | 检查项 | 期望值 | 实测值 | 证据文件 | 结果
 输出末行：RESULT=PASS
@@ -105,7 +105,8 @@ def main() -> int:
     out.append(f"TOTAL={len(rows)} PASSED={len(rows) - len(failed)} FAILED={len(failed)}")
     out.append("RESULT=PASS" if not failed else "RESULT=FAIL")
     text = "\n".join(out) + "\n"
-    (CHECKS / "ac-states.log").write_text(text, encoding="utf-8")
+    # 只输出到 stdout：docs/checks/ 下的证据文件统一由 tools/run_checks.py 写入，
+    # 以保证所有日志都带 COMMAND/CWD/EXIT_CODE/LAST_LINE 同一套头部格式。
     print(text, end="")
     return 0 if not failed else 1
 
