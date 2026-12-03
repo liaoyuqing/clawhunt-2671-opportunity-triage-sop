@@ -2,8 +2,12 @@
 # -*- coding: utf-8 -*-
 """证据日志生成器：真实执行各检查命令，把 stdout/stderr、命令、退出码、末行写入 docs/checks/*.log。
 
-日志内容全部来自 subprocess 的真实运行输出，不做任何手工编辑；仅对绝对路径与用户名做中性化替换，
-避免把本机目录结构写进公开仓库。
+日志内容全部来自 subprocess 的真实运行输出，不做任何手工编辑；仅做三类保证可复现的中性化：
+1) 绝对路径、用户名替换为 <repo> / <python> / <home>；
+2) 工作目录名替换为 <repo>（否则在任意 clone 目录下重跑都会产生无意义的差异）；
+3) pytest 的耗时数字替换为 <elapsed>（耗时不构成结论，且每次必然不同）。
+这样同一份代码在任何目录、任何机器上重跑本脚本，docs/checks/*.log 的字节内容一致，
+git status 保持干净，证据日志才能作为可复核的交付物。
 
 用法：python tools/run_checks.py
 输出末行：RUN_CHECKS=PASS
@@ -28,10 +32,16 @@ PY = sys.executable
 
 def neutralize(text: str) -> str:
     text = text.replace(str(ROOT), "<repo>")
+    text = text.replace(ROOT.as_posix(), "<repo>")
     text = text.replace(PY, "<python>")
     text = re.sub(r"[A-Za-z]:\\Users\\[^\\\s]+", "<home>", text)
+    text = re.sub(r"[A-Za-z]:/Users/[^/\s]+", "<home>", text)
     text = re.sub(r"/home/[A-Za-z0-9._-]+", "<home>", text)
     text = text.replace("\\", "/")
+    # 工作目录名（clone 目录可以叫 repo / clean2 / 任意名）不是结论，统一成 <repo>
+    text = re.sub(r"(?m)^(ROOT=).*$", r"\1<repo>", text)
+    # pytest 的耗时每次必然不同，且不构成任何结论
+    text = re.sub(r" in \d+\.\d+s(?=\s|=|$)", " in <elapsed>", text)
     return text
 
 

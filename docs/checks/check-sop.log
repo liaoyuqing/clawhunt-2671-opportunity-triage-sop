@@ -4,7 +4,7 @@ EXIT_CODE=0
 EXPECTED_SUMMARY=RESULT=PASS
 LAST_LINE=RESULT=PASS
 ------------------------------------------------------------------------
-ROOT=repo
+ROOT=<repo>
 [PASS] AC1 steps.json 通过 JSON Schema 校验 :: 无校验错误
 [PASS] 步骤数 >= 8 :: 实际 12 步
 [PASS] 每步含 id/name/owner/sla/inputs/outputs/next
