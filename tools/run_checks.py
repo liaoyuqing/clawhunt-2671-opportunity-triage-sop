@@ -42,11 +42,27 @@ def neutralize(text: str) -> str:
     text = re.sub(r"(?m)^(ROOT=).*$", r"\1<repo>", text)
     # pytest 的耗时每次必然不同，且不构成任何结论
     text = re.sub(r" in \d+\.\d+s(?=\s|=|$)", " in <elapsed>", text)
+    # 兜底：任何仍残留的本机盘符绝对路径（如驱动/控制台编码差异导致漏网的）统一中性化
+    text = re.sub(r"(?m)(^|[\s(=])([A-Za-z]:[/\\][^\s\"'<>]*)", r"\1<repo>", text)
     return text
 
 
+def child_env() -> dict:
+    """强制子进程用 UTF-8 输出。
+
+    Windows 上 pytest 等工具会把路径按控制台代码页（如 cp936）写进 stdout，
+    含中文的目录名会变成乱码，导致 neutralize 无法识别并替换掉本机绝对路径，
+    证据日志里就会泄漏本机目录、且在不同 clone 目录下内容不一致。
+    统一 PYTHONUTF8/PYTHONIOENCODING 后，子进程输出恒为 UTF-8，替换才可靠。
+    """
+    env = dict(os.environ)
+    env["PYTHONUTF8"] = "1"
+    env["PYTHONIOENCODING"] = "utf-8"
+    return env
+
+
 def run_case(name: str, argv: list[str], summary: str) -> tuple[str, bool]:
-    proc = subprocess.run(argv, capture_output=True, cwd=str(ROOT))
+    proc = subprocess.run(argv, capture_output=True, cwd=str(ROOT), env=child_env())
     out = proc.stdout.decode("utf-8", errors="replace")
     err = proc.stderr.decode("utf-8", errors="replace")
     body = neutralize(out + err)
