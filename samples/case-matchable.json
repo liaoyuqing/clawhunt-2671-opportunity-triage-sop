@@ -1,0 +1,21 @@
+{
+  "case_id": "CASE-FICTION-001",
+  "note": "虚构示例：四要素全部通过，走「可直接匹配」",
+  "channel": "会员发布",
+  "requesting_member_registered": true,
+  "budget_band": "A",
+  "answers": {
+    "Q01": true,
+    "Q02": true,
+    "Q03": true,
+    "Q04": true,
+    "Q05": true,
+    "Q06": true,
+    "Q07": true,
+    "Q08": true,
+    "Q09": true,
+    "Q10": true,
+    "Q11": true,
+    "Q12": true
+  }
+}

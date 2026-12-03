@@ -1,0 +1,48 @@
+COMMAND=<python> tools/check_sop.py
+CWD=<repo>
+EXIT_CODE=0
+EXPECTED_SUMMARY=RESULT=PASS
+LAST_LINE=RESULT=PASS
+------------------------------------------------------------------------
+ROOT=repo
+[PASS] AC1 steps.json 通过 JSON Schema 校验 :: 无校验错误
+[PASS] 步骤数 >= 8 :: 实际 12 步
+[PASS] 每步含 id/name/owner/sla/inputs/outputs/next
+[PASS] 进入渠道恰为 3 个且名称命中需求原文 :: ['会员发布', '员工代录', '活动现场']
+[PASS] 核实四要素命中需求原文 :: ['真实性', '预算分档', '时间窗口', '决策人']
+[PASS] 分诊结论集合恰为 3 种且命中需求原文 :: ['可直接匹配', '需补充信息', '不适合撮合']
+[PASS] 核实时限含「1 个工作日」 :: 1 个工作日（自需求登记时间起算，按工作日 09:30-18:00 计算，跨日顺延到下一个工作日）
+[PASS] 超时升级写明升级给谁（first_target / second_target） :: first=商机组主管 second=平台运营负责人
+[PASS] 超时升级写明再超时如何处理（second_timeout_handling / auto_fallback）
+[PASS] 升级链含「升级」字样且分两级
+[PASS] 步骤 JSON 非散文（含结构化字段与 id 编号）
+[PASS] 核实问题数 >= 10 :: 实际 12 问
+[PASS] 问题编号唯一
+[PASS] 问题编号连续（Q01..QNN） :: ['Q01', 'Q02', 'Q03', 'Q04', 'Q05', 'Q06', 'Q07', 'Q08', 'Q09', 'Q10', 'Q11', 'Q12']
+[PASS] 每问带 purpose
+[PASS] 每问带判定阈值 threshold
+[PASS] 每问带 owner 与 missing_result
+[PASS] 四要素均被问项覆盖 :: ['决策人', '时间窗口', '真实性', '预算分档']
+[PASS] Markdown 清单逐问收录（编号与问题文本一致）
+[PASS] Markdown 清单写明问题总数且 >= 10
+[PASS] 分诊结论恰好 3 种 :: ['可直接匹配', '需补充信息', '不适合撮合']
+[PASS] 分诊结论字面与需求一致（无自创第四种） :: ['可直接匹配', '需补充信息', '不适合撮合']
+[PASS] 结论「可直接匹配」有后续动作 :: 4 条动作
+[PASS] 结论「可直接匹配」有告知话术原文 :: 145 字
+[PASS] 结论「可直接匹配」有判据
+[PASS] 结论「可直接匹配」有 SLA
+[PASS] 结论「需补充信息」有后续动作 :: 4 条动作
+[PASS] 结论「需补充信息」有告知话术原文 :: 247 字
+[PASS] 结论「需补充信息」有判据
+[PASS] 结论「需补充信息」有 SLA
+[PASS] 结论「不适合撮合」有后续动作 :: 4 条动作
+[PASS] 结论「不适合撮合」有告知话术原文 :: 177 字
+[PASS] 结论「不适合撮合」有判据
+[PASS] 结论「不适合撮合」有 SLA
+[PASS] 存在「需补充信息」行
+[PASS] 「需补充信息」话术写明补什么 / 谁补 / 多久内补
+[PASS] 「需补充信息」补件窗口为 2 个工作日
+[PASS] Markdown 判定表含 3 行结论与 5 列表头
+[PASS] Markdown 判定表写明时限兜底不得默认为可直接匹配
+TOTAL=39 PASSED=39 FAILED=0
+RESULT=PASS

@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""证据日志生成器：真实执行各检查命令，把 stdout/stderr、命令、退出码、末行写入 docs/checks/*.log。
+
+日志内容全部来自 subprocess 的真实运行输出，不做任何手工编辑；仅对绝对路径与用户名做中性化替换，
+避免把本机目录结构写进公开仓库。
+
+用法：python tools/run_checks.py
+输出末行：RUN_CHECKS=PASS
+"""
+from __future__ import annotations
+
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:  # pragma: no cover
+    pass
+
+ROOT = Path(__file__).resolve().parent.parent
+CHECKS = ROOT / "docs" / "checks"
+PY = sys.executable
+
+
+def neutralize(text: str) -> str:
+    text = text.replace(str(ROOT), "<repo>")
+    text = text.replace(PY, "<python>")
+    text = re.sub(r"[A-Za-z]:\\Users\\[^\\\s]+", "<home>", text)
+    text = re.sub(r"/home/[A-Za-z0-9._-]+", "<home>", text)
+    text = text.replace("\\", "/")
+    return text
+
+
+def run_case(name: str, argv: list[str], summary: str) -> tuple[str, bool]:
+    proc = subprocess.run(argv, capture_output=True, cwd=str(ROOT))
+    out = proc.stdout.decode("utf-8", errors="replace")
+    err = proc.stderr.decode("utf-8", errors="replace")
+    body = neutralize(out + err)
+    lines = [ln for ln in body.splitlines() if ln.strip()]
+    tail = lines[-1] if lines else "(empty)"
+    header = [
+        f"COMMAND={' '.join('<python>' if a == PY else a for a in argv)}",
+        f"CWD=<repo>",
+        f"EXIT_CODE={proc.returncode}",
+        f"EXPECTED_SUMMARY={summary}",
+        f"LAST_LINE={tail}",
+        "-" * 72,
+    ]
+    text = "\n".join(header) + "\n" + body.rstrip() + "\n"
+    path = CHECKS / name
+    path.write_text(text, encoding="utf-8")
+    ok = proc.returncode == 0 and summary in tail
+    print(f"[{'PASS' if ok else 'FAIL'}] {name} exit={proc.returncode} last={tail}")
+    return text, ok
+
+
+def main() -> int:
+    CHECKS.mkdir(parents=True, exist_ok=True)
+    results = []
+
+    _, ok1 = run_case("check-sop.log", [PY, "tools/check_sop.py"], "RESULT=PASS")
+    results.append(ok1)
+
+    _, ok2 = run_case("pytest.log", [PY, "-m", "pytest"], "passed")
+    results.append(ok2)
+
+    _, ok3 = run_case("selftest-negative.log", [PY, "tools/selftest_negative.py"], "SELFTEST=PASS")
+    results.append(ok3)
+
+    _, ok4 = run_case("triage-samples.log", [PY, "tools/triage.py", "--all"], "TRIAGE_CASES=OK")
+    results.append(ok4)
+
+    _, ok5 = run_case("triage-matchable.log", [PY, "tools/triage.py", "samples/case-matchable.json"], "VERDICT=可直接匹配")
+    results.append(ok5)
+
+    _, ok6 = run_case("triage-needs-info.log", [PY, "tools/triage.py", "samples/case-needs-info.json"], "VERDICT=需补充信息")
+    results.append(ok6)
+
+    _, ok7 = run_case("triage-not-suitable.log", [PY, "tools/triage.py", "samples/case-not-suitable.json"], "VERDICT=不适合撮合")
+    results.append(ok7)
+
+    _, ok8 = run_case("triage-supplement-overdue.log", [PY, "tools/triage.py", "samples/case-supplement-overdue.json"], "VERDICT=不适合撮合")
+    results.append(ok8)
+
+    _, ok9 = run_case("ac-states.log", [PY, "tools/ac_states.py"], "RESULT=PASS")
+    results.append(ok9)
+
+    print(f"CHECKS={len(results)} FAILED={results.count(False)}")
+    print("RUN_CHECKS=PASS" if all(results) else "RUN_CHECKS=FAIL")
+    return 0 if all(results) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

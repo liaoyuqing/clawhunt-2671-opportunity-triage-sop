@@ -1,0 +1,22 @@
+{
+  "case_id": "CASE-FICTION-004",
+  "note": "虚构示例：补件逾期未回，命中禁入情形 (d)，走「不适合撮合」",
+  "channel": "会员发布",
+  "requesting_member_registered": true,
+  "budget_band": "B",
+  "supplement_overdue": true,
+  "answers": {
+    "Q01": true,
+    "Q02": true,
+    "Q03": true,
+    "Q04": true,
+    "Q05": false,
+    "Q06": true,
+    "Q07": true,
+    "Q08": true,
+    "Q09": true,
+    "Q10": true,
+    "Q11": true,
+    "Q12": true
+  }
+}

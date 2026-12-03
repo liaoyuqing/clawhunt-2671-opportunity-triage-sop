@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:member-space:sop:steps.schema.json",
+  "title": "商机撮合 SOP · 需求核实与分诊 · 步骤 JSON 结构",
+  "description": "约束 sop/steps.json：11 个步骤、3 个进入渠道、4 个核实要素、3 种分诊结论。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sop_id",
+    "sop_name",
+    "version",
+    "owner_role",
+    "scope",
+    "verification_window",
+    "escalation",
+    "channels",
+    "verification_elements",
+    "triage_conclusions",
+    "steps"
+  ],
+  "properties": {
+    "sop_id": {
+      "type": "string",
+      "pattern": "^SOP-[A-Z0-9-]+$"
+    },
+    "sop_name": {
+      "type": "string",
+      "minLength": 4
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$"
+    },
+    "owner_role": {
+      "type": "string",
+      "minLength": 2
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 10
+    },
+    "verification_window": {
+      "type": "string",
+      "minLength": 4
+    },
+    "escalation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "first_target",
+        "second_target",
+        "second_timeout_handling",
+        "auto_fallback"
+      ],
+      "properties": {
+        "first_target": {
+          "type": "string",
+          "minLength": 2
+        },
+        "second_target": {
+          "type": "string",
+          "minLength": 2
+        },
+        "second_timeout_handling": {
+          "type": "string",
+          "minLength": 8
+        },
+        "auto_fallback": {
+          "type": "string",
+          "minLength": 8
+        }
+      }
+    },
+    "channels": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "name",
+          "entry_owner",
+          "entry_artifact"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z_]+$"
+          },
+          "name": {
+            "type": "string",
+            "enum": [
+              "会员发布",
+              "员工代录",
+              "活动现场"
+            ]
+          },
+          "entry_owner": {
+            "type": "string",
+            "minLength": 2
+          },
+          "entry_artifact": {
+            "type": "string",
+            "minLength": 4
+          }
+        }
+      }
+    },
+    "verification_elements": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "enum": [
+          "真实性",
+          "预算分档",
+          "时间窗口",
+          "决策人"
+        ]
+      }
+    },
+    "triage_conclusions": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "string",
+        "enum": [
+          "可直接匹配",
+          "需补充信息",
+          "不适合撮合"
+        ]
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "owner",
+          "sla",
+          "inputs",
+          "outputs",
+          "next"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^S[0-9]{2}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 2
+          },
+          "sla": {
+            "type": "string",
+            "minLength": 6
+          },
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 2
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 2
+            }
+          },
+          "next": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^S[0-9]{2}$"
+            }
+          }
+        }
+      }
+    }
+  }
+}

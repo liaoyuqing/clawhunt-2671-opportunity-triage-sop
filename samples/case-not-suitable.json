@@ -1,0 +1,23 @@
+{
+  "case_id": "CASE-FICTION-003",
+  "note": "虚构示例：提出主体非在册会员，命中禁入情形 (a)，走「不适合撮合」",
+  "channel": "活动现场",
+  "requesting_member_registered": false,
+  "budget_band": null,
+  "ban_code": "a",
+  "ban_reason": "提出主体非在册会员，且授权范围明确排除本次采购",
+  "answers": {
+    "Q01": false,
+    "Q02": true,
+    "Q03": false,
+    "Q04": true,
+    "Q05": false,
+    "Q06": false,
+    "Q07": false,
+    "Q08": true,
+    "Q09": false,
+    "Q10": true,
+    "Q11": false,
+    "Q12": false
+  }
+}

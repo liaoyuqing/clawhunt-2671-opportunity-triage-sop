@@ -1,0 +1,23 @@
+COMMAND=<python> tools/triage.py --all
+CWD=<repo>
+EXIT_CODE=0
+EXPECTED_SUMMARY=TRIAGE_CASES=OK
+LAST_LINE=TRIAGE_CASES=OK
+------------------------------------------------------------------------
+--- case-matchable.json ---
+CHANNEL=会员发布 BAND=A MISSING=-
+ACTIONS=4 MESSAGE_LEN=145
+VERDICT=可直接匹配
+--- case-needs-info.json ---
+CHANNEL=员工代录 BAND=None MISSING=决策人,预算分档
+ACTIONS=4 MESSAGE_LEN=247
+VERDICT=需补充信息
+--- case-not-suitable.json ---
+CHANNEL=活动现场 BAND=None MISSING=决策人,时间窗口,真实性,预算分档
+ACTIONS=4 MESSAGE_LEN=165
+VERDICT=不适合撮合
+--- case-supplement-overdue.json ---
+CHANNEL=会员发布 BAND=B MISSING=预算分档
+ACTIONS=4 MESSAGE_LEN=170
+VERDICT=不适合撮合
+TRIAGE_CASES=OK

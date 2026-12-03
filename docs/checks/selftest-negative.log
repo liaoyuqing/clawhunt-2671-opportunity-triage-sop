@@ -1,0 +1,15 @@
+COMMAND=<python> tools/selftest_negative.py
+CWD=<repo>
+EXIT_CODE=0
+EXPECTED_SUMMARY=SELFTEST=PASS
+LAST_LINE=SELFTEST=PASS
+------------------------------------------------------------------------
+[PASS] ���߲������ͨ�����˳��� 0��RESULT=PASS��
+[PASS] �ƻ���������ʵ����ɾ�� 9 �������� 10 ��Ӳ�����ޣ� -> �˳��� 1��ĩ�� RESULT=FAIL
+[PASS] �ƻ���������������Դ������֡�ת�˹��жϡ� -> �˳��� 1��ĩ�� RESULT=FAIL
+[PASS] �ƻ����������貹����Ϣ����֪��������գ��Ҷ�����ʲô/˭��/����ڲ��� -> �˳��� 1��ĩ�� RESULT=FAIL
+[PASS] �ƻ���������ʵʱ��ȥ����1 �������ա�������·��д��ģ������ -> �˳��� 1��ĩ�� RESULT=FAIL
+[PASS] �ƻ����������� S01 ȱ�ٱ����ֶ� sla��Schema У��Ӧ������ -> �˳��� 1��ĩ�� RESULT=FAIL
+[PASS] ��ԭ��ԭʼ���︴�ܻ��� -> �˳��� 0
+NEGATIVE_CASES=5 FAILED=0
+SELFTEST=PASS

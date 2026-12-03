@@ -1,0 +1,33 @@
+COMMAND=<python> tools/ac_states.py
+CWD=<repo>
+EXIT_CODE=0
+EXPECTED_SUMMARY=RESULT=PASS
+LAST_LINE=RESULT=PASS
+------------------------------------------------------------------------
+AC | 检查项 | 期望值 | 实测值 | 证据文件 | 结果
+AC1 | 核实问题总数 | >=10 | 12 | sop/verify-questions.json; docs/checks/check-sop.log | PASS
+AC1 | 每问含 purpose 与判定阈值 | 12/12 | 12/12 | sop/verify-questions.md; docs/checks/pytest.log | PASS
+AC1 | 四要素均被问项覆盖 | 4/4 | 4 | sop/verify-questions.json | PASS
+AC1 | 问题编号唯一且连续 | Q01..Q12 | Q01,Q02,Q03,Q04,Q05,Q06,Q07,Q08,Q09,Q10,Q11,Q12 | sop/verify-questions.md | PASS
+AC2 | 分诊结论种数 | 3 | 3 | sop/triage-table.md; docs/checks/triage-samples.log | PASS
+AC2 | 结论字面与需求一致 | 可直接匹配/需补充信息/不适合撮合 | 可直接匹配/需补充信息/不适合撮合 | sop/triage-table.json | PASS
+AC2 | 结论「可直接匹配」有后续动作 | >=1 条 | 4 条 | sop/triage-table.md | PASS
+AC2 | 结论「可直接匹配」有告知话术原文 | >=30 字 | 145 字 | sop/triage-table.json | PASS
+AC2 | 结论「需补充信息」有后续动作 | >=1 条 | 4 条 | sop/triage-table.md | PASS
+AC2 | 结论「需补充信息」有告知话术原文 | >=30 字 | 247 字 | sop/triage-table.json | PASS
+AC2 | 结论「不适合撮合」有后续动作 | >=1 条 | 4 条 | sop/triage-table.md | PASS
+AC2 | 结论「不适合撮合」有告知话术原文 | >=30 字 | 177 字 | sop/triage-table.json | PASS
+AC2 | 「需补充信息」写明补什么/谁补/多久内补 | 3/3 | 3/3 | sop/triage-table.md | PASS
+AC3 | 核实时限含「1 个工作日」 | 含「1 个工作日」 | 1 个工作日（自需求登记时间起算，按工作日 09:30-18:00 计算，跨日顺 | sop/steps.json | PASS
+AC3 | 超时升级给谁（一级） | 商机组主管 | 商机组主管 | sop/steps.json | PASS
+AC3 | 超时升级给谁（二级） | 平台运营负责人 | 平台运营负责人 | sop/steps.json | PASS
+AC3 | 再超时如何处理 | 含降级与处理时限 | 再超 1 个工作日仍未产出结论，由商机组主管升级至平台运营负责人，自动降级为「需 | sop/steps.json | PASS
+AC3 | 超时不得默认为可直接匹配 | 含兜底规则 | 核实动作超时的工单一律不得默认为「可直接匹配」；系统按超时时长自动写入分诊结论临 | sop/steps.json | PASS
+AC3 | S11 时限监控步骤存在 | 1 步 | 1 | sop/steps.json | PASS
+DEP | 进入渠道 3 个 | 会员发布/员工代录/活动现场 | 会员发布/员工代录/活动现场 | sop/steps.json | PASS
+DEP | 步骤 JSON 通过 Schema 校验 | 0 错误 | 0 错误 | schemas/steps.schema.json; docs/checks/check-sop.log | PASS
+DEP | Markdown 与机读版逐问一致 | 12/12 | 12/12 | sop/verify-questions.md | PASS
+DEP | 判定表 Markdown 表头 5 列 | 含结论/判据/后续动作/告知话术/SLA | 含 | sop/triage-table.md | PASS
+
+TOTAL=23 PASSED=23 FAILED=0
+RESULT=PASS
